@@ -93,6 +93,7 @@ const config: AppConfig = {
     { id: "r2", kind: "block_domain", value: "telemetrie.example.com", enabled: true, note: null },
   ],
   bypass_entries: [],
+  exempt_programs: [],
 };
 
 const status: AppStatus = {
@@ -266,6 +267,11 @@ const commands: Record<string, (a: Args) => unknown> = {
     }
   },
   list_bypass_entries: bypassEntries,
+  pick_program: () => "meinspiel.exe",
+  set_program_exempt: ({ program, exempt }) => {
+    config.exempt_programs = config.exempt_programs.filter((p) => p !== program);
+    if (exempt) config.exempt_programs.push(program);
+  },
   list_app_profiles: () => catalog.profiles,
   set_language: () => undefined,
   toggle_filter_list: async ({ id, enabled }) => {

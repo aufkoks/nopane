@@ -141,7 +141,7 @@ function Certificate() {
 
 /** Programme außerhalb des Katalogs, von denen zuletzt etwas blockiert wurde. */
 function Trouble() {
-  const { events, programNames, bypass, run } = useNopane();
+  const { events, config, programNames, bypass, run } = useNopane();
   const { t, num } = useI18n();
   const s = t.settings;
   const [open, setOpen] = useState(false);
@@ -153,10 +153,11 @@ function Trouble() {
       if (ev.disposition !== "blocked" || !ev.process || free.has(ev.host)) continue;
       // Browser und bekannte Programme haben einen Klarnamen und gehören nicht hierher.
       if (programName(ev.process, programNames) !== ev.process) continue;
+      if (config.exempt_programs.includes(ev.process)) continue;
       seen.set(ev.process, (seen.get(ev.process) ?? new Set()).add(ev.host));
     }
     return [...seen].slice(0, 8);
-  }, [events, bypass, programNames]);
+  }, [events, config, bypass, programNames]);
 
   return (
     <>
@@ -181,9 +182,7 @@ function Trouble() {
                     loading={busy === process}
                     onClick={async () => {
                       setBusy(process);
-                      await run(async () => {
-                        for (const host of hosts) await desktopApi.addBypassDomain(host);
-                      }, s.unblocked(process));
+                      await run(() => desktopApi.setProgramExempt(process, true), s.unblocked(process));
                       setBusy(null);
                     }}
                   >

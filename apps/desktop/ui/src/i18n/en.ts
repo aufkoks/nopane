@@ -6,7 +6,7 @@ export const en: Texts = {
     home: "Turn protection on, off or pause it",
     activity: "Watch every request live",
     lists: "What gets blocked",
-    rules: "Allow or block addresses",
+    rules: "Allow or block addresses and programs",
     settings: "Language, certificate, browser, help",
   },
   skip: "Skip to content",
@@ -182,6 +182,21 @@ export const en: Texts = {
     expertHint: "Rules in Adblock format",
     expertLabel: "Filter rule in Adblock format",
     expertExample: "For example ||ads.com^ or site.com##.ad-banner",
+  },
+
+  programs: {
+    title: "Unblocked programs",
+    hint: "Nopane doesn't block or check anything here. Well-known games, chats and banking programs are unblocked from the start.",
+    add: "Unblock a program",
+    empty: "None of your own yet",
+    emptyHint: "If a game or program doesn't work properly, unblock it here.",
+    recent: "Recently online",
+    recentNone: "Open the program briefly and it will show up here. Or choose the file yourself.",
+    choose: "Choose file",
+    launcher: "If a game has its own launcher, unblock both.",
+    browser: "Browser: ads stay visible here",
+    remove: (p) => `Stop unblocking ${p}`,
+    removed: (p) => `${p} is filtered again`,
   },
 
   settings: {

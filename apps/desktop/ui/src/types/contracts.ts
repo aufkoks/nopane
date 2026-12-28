@@ -148,6 +148,8 @@ export interface AppConfig {
   filter_lists: FilterListEntry[];
   user_rules: UserRule[];
   bypass_entries: BypassEntry[];
+  /** Selbst freigegebene Programme, Dateinamen in Kleinbuchstaben. */
+  exempt_programs: string[];
 }
 
 /** Programm aus dem App-Katalog, fest freigeschaltet. */

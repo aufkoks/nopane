@@ -1,7 +1,7 @@
 //! Ordnet eine Verbindung dem Programm zu, das sie geöffnet hat, und entscheidet daraus, wie
 //! stark gefiltert wird. Der Proxy läuft auf demselben PC, deshalb kennt Windows den Prozess.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, Instant};
 
@@ -16,7 +16,7 @@ pub trait ProcessResolver: Send + Sync {
 pub enum ClientClass {
     /// Webbrowser: volle Filterung inklusive Entschlüsselung.
     Browser,
-    /// Programm aus einem aktiven App-Profil: wird komplett in Ruhe gelassen.
+    /// Programm aus dem Katalog oder vom Nutzer freigegeben: wird komplett in Ruhe gelassen.
     Exempt { profile: String },
     /// Alles andere: nur Domain-Filter, keine Entschlüsselung.
     Other,
@@ -31,6 +31,8 @@ pub struct ClientInfo {
 #[derive(Default)]
 struct Rules {
     exempt: HashMap<String, String>,
+    /// Vom Nutzer freigegeben. Hat Vorrang, auch bei Browsern.
+    own: HashSet<String>,
     browser_only: bool,
 }
 
@@ -53,6 +55,7 @@ impl ClientPolicy {
     pub fn apply(&self, config: &AppConfig) {
         *self.rules.write().unwrap() = Rules {
             exempt: exempt_processes().into_iter().collect(),
+            own: config.exempt_programs.iter().cloned().collect(),
             browser_only: config.settings.browser_only_inspection,
         };
     }
@@ -61,6 +64,9 @@ impl ClientPolicy {
         let process = self.resolver.process_name(client_port, proxy_port);
         let rules = self.rules.read().unwrap();
         let class = match process.as_deref() {
+            Some(exe) if rules.own.contains(exe) => ClientClass::Exempt {
+                profile: exe.to_string(),
+            },
             Some(exe) if app_catalog().browsers.iter().any(|b| b == exe) => ClientClass::Browser,
             Some(exe) => match rules.exempt.get(exe) {
                 Some(profile) => ClientClass::Exempt {
@@ -236,6 +242,14 @@ mod tests {
                 "{exe}"
             );
         }
+
+        // Selbst freigegebene Programme gehen vor, auch wenn es ein Browser ist.
+        cfg.exempt_programs = vec!["irgendwas.exe".to_string(), "chrome.exe".to_string()];
+        for exe in ["irgendwas.exe", "chrome.exe"] {
+            let profile = exe.to_string();
+            assert_eq!(class(Some(exe), &cfg), ClientClass::Exempt { profile });
+        }
+        cfg.exempt_programs.clear();
 
         cfg.settings.browser_only_inspection = false;
         assert_eq!(class(Some("irgendwas.exe"), &cfg), ClientClass::Browser);

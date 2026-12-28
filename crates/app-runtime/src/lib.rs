@@ -735,6 +735,25 @@ impl AppController for RuntimeController {
         self.apply_exemptions().await
     }
 
+    async fn set_program_exempt(&self, program: &str, exempt: bool) -> Result<(), ContractError> {
+        let name = program.rsplit(['\\', '/']).next().unwrap_or_default();
+        let name = name.trim().to_lowercase();
+        if name.strip_suffix(".exe").is_none_or(str::is_empty) {
+            return Err(ContractError::ConfigError(
+                "Bitte ein Programm (.exe) auswählen".to_string(),
+            ));
+        }
+        {
+            let mut cfg = self.config.lock().unwrap();
+            cfg.exempt_programs.retain(|p| *p != name);
+            if exempt {
+                cfg.exempt_programs.push(name);
+            }
+            self.save_config(&cfg)?;
+        }
+        self.apply_exemptions().await
+    }
+
     fn list_app_profiles(&self) -> Vec<AppProfile> {
         app_catalog().profiles.clone()
     }

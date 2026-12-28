@@ -24,7 +24,7 @@ Nopane blocks ads and trackers for the whole PC, not just inside one browser. Ga
 
 - **Blocks ads and trackers** with well-known filter lists such as EasyList, uBlock Origin, AdGuard, HaGeZi and OISD. You can add your own lists and rules.
 - **Closes the gaps** that blocked ads would leave on websites.
-- **Leaves 121 programs alone**, including Escape from Tarkov, BattlEye, Discord, Steam and Twitch chat. If another program has trouble, Settings shows what was blocked and allows it with one click.
+- **Leaves 121 programs alone**, including Escape from Tarkov, BattlEye, Discord, Steam and Twitch chat. If another program has trouble, Settings shows what was blocked and allows it with one click. You can also unblock any program yourself by choosing its `.exe`.
 - **Shows what is happening:** live activity, and which companies were blocked most.
 - **Speaks six languages:** English, German, French, Spanish, Polish and Turkish.
 - **Saves power while gaming:** "Fewer effects" turns off glass and animations.

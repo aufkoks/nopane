@@ -6,7 +6,7 @@ export const es: Texts = {
     home: "Activar, desactivar o pausar la protección",
     activity: "Ver todas las solicitudes en directo",
     lists: "Qué se bloquea",
-    rules: "Permitir o bloquear direcciones",
+    rules: "Permitir o bloquear direcciones y programas",
     settings: "Idioma, certificado, navegador, ayuda",
   },
   skip: "Ir al contenido",
@@ -182,6 +182,21 @@ export const es: Texts = {
     expertHint: "Reglas en formato Adblock",
     expertLabel: "Regla de filtro en formato Adblock",
     expertExample: "Por ejemplo ||anuncios.es^ o web.es##.banner",
+  },
+
+  programs: {
+    title: "Programas desbloqueados",
+    hint: "Aquí Nopane no bloquea ni revisa nada. Los juegos, chats y bancos conocidos ya vienen desbloqueados.",
+    add: "Desbloquear un programa",
+    empty: "Aún no hay ninguno",
+    emptyHint: "Si un juego o programa no funciona bien, desbloquéalo aquí.",
+    recent: "Conectados hace poco",
+    recentNone: "Abre el programa un momento y aparecerá aquí. O elige tú el archivo.",
+    choose: "Elegir archivo",
+    launcher: "Si un juego tiene su propio launcher, desbloquea los dos.",
+    browser: "Navegador: aquí se seguirán viendo anuncios",
+    remove: (p) => `Dejar de desbloquear ${p}`,
+    removed: (p) => `${p} se vuelve a filtrar`,
   },
 
   settings: {

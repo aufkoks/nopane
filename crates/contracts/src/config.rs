@@ -134,6 +134,8 @@ pub struct AppConfig {
     pub user_rules: Vec<UserRule>,
     /// Nur eigene Ausnahmen. Die Standard-Ausnahmen kommen aus dem App-Katalog (`apps.rs`).
     pub bypass_entries: Vec<BypassEntry>,
+    /// Vom Nutzer freigegebene Programme als Dateiname in Kleinbuchstaben, z. B. `spiel.exe`.
+    pub exempt_programs: Vec<String>,
 }
 
 impl Default for AppConfig {
@@ -144,6 +146,7 @@ impl Default for AppConfig {
             filter_lists: default_filter_lists(),
             user_rules: Vec::new(),
             bypass_entries: Vec::new(),
+            exempt_programs: Vec::new(),
         }
     }
 }

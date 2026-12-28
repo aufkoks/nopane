@@ -9,6 +9,7 @@ import { Spotlight, spotlight } from "@mantine/spotlight";
 import {
   IconActivity,
   IconAdjustments,
+  IconApps,
   IconFilter,
   IconHome,
   IconSearch,
@@ -115,6 +116,13 @@ function Frame({ children }: PropsWithChildren) {
             leftSection: <IconSettings size={20} />,
             onClick: () => router.push("/einstellungen/"),
           })),
+          {
+            id: "programs",
+            label: t.programs.add,
+            description: t.programs.emptyHint,
+            leftSection: <IconApps size={20} />,
+            onClick: () => router.push("/regeln/"),
+          },
           ...config.filter_lists.map((list) => ({
             id: list.id,
             label: list.name,

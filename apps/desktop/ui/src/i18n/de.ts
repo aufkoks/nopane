@@ -4,7 +4,7 @@ export const de = {
     home: "Schutz an, aus oder pausieren",
     activity: "Alle Anfragen live ansehen",
     lists: "Was blockiert wird",
-    rules: "Adressen erlauben oder sperren",
+    rules: "Adressen und Programme freigeben oder sperren",
     settings: "Sprache, Zertifikat, Browser, Hilfe",
   },
   skip: "Zum Inhalt springen",
@@ -180,6 +180,21 @@ export const de = {
     expertHint: "Regeln im Adblock-Format",
     expertLabel: "Filterregel im Adblock-Format",
     expertExample: "Zum Beispiel ||werbung.de^ oder seite.de##.werbebanner",
+  },
+
+  programs: {
+    title: "Freigegebene Programme",
+    hint: "Hier blockiert und prüft Nopane nichts. Bekannte Spiele, Chats und Banking-Programme sind schon ab Werk frei.",
+    add: "Programm freigeben",
+    empty: "Noch keine eigenen",
+    emptyHint: "Läuft ein Spiel oder Programm nicht richtig, gib es hier frei.",
+    recent: "Zuletzt im Netz",
+    recentNone: "Öffne das Programm kurz, dann taucht es hier auf. Oder wähle die Datei selbst aus.",
+    choose: "Datei auswählen",
+    launcher: "Hat ein Spiel einen eigenen Launcher, gib beide frei.",
+    browser: "Browser: Werbung bleibt hier sichtbar",
+    remove: (p: string) => `Freigabe für ${p} zurücknehmen`,
+    removed: (p: string) => `${p} wird wieder gefiltert`,
   },
 
   settings: {

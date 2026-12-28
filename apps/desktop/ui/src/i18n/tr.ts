@@ -6,7 +6,7 @@ export const tr: Texts = {
     home: "Korumayı aç, kapat veya duraklat",
     activity: "Tüm istekleri canlı izle",
     lists: "Nelerin engellendiği",
-    rules: "Adreslere izin ver veya engelle",
+    rules: "Adres ve programlara izin ver veya engelle",
     settings: "Dil, sertifika, tarayıcı, yardım",
   },
   skip: "İçeriğe geç",
@@ -182,6 +182,21 @@ export const tr: Texts = {
     expertHint: "Adblock biçiminde kurallar",
     expertLabel: "Adblock biçiminde filtre kuralı",
     expertExample: "Örneğin ||reklam.com^ veya site.com##.reklam",
+  },
+
+  programs: {
+    title: "Serbest programlar",
+    hint: "Nopane burada hiçbir şeyi engellemez veya denetlemez. Bilinen oyunlar, sohbetler ve bankacılık programları baştan serbesttir.",
+    add: "Programı serbest bırak",
+    empty: "Henüz eklediğin yok",
+    emptyHint: "Bir oyun veya program düzgün çalışmıyorsa burada serbest bırak.",
+    recent: "Son çevrimiçi olanlar",
+    recentNone: "Programı kısaca aç, burada görünür. Ya da dosyayı kendin seç.",
+    choose: "Dosya seç",
+    launcher: "Oyunun kendi başlatıcısı varsa ikisini de serbest bırak.",
+    browser: "Tarayıcı: reklamlar burada görünmeye devam eder",
+    remove: (p) => `${p} için izni kaldır`,
+    removed: (p) => `${p} yeniden filtreleniyor`,
   },
 
   settings: {

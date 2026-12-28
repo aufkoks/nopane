@@ -12,6 +12,8 @@ const BROWSERS: Record<string, string> = {
   "vivaldi.exe": "Vivaldi",
 };
 
+export const isBrowser = (process: string) => process in BROWSERS;
+
 /** Lesbarer Name; ohne bekanntes Programm bleibt der Dateiname, ohne Dateiname `null`. */
 export function programName(process: string | null, names: Map<string, string>): string | null {
   if (!process) return null;

@@ -24,7 +24,7 @@ Nopane blockiert Werbung und Tracker auf dem ganzen PC, nicht nur in einem Brows
 
 - **Blockiert Werbung und Tracker** mit bekannten Filterlisten wie EasyList, uBlock Origin, AdGuard, HaGeZi und OISD. Eigene Listen und Regeln gehen auch.
 - **Schließt die Lücken**, die blockierte Werbung auf Webseiten hinterlässt.
-- **Lässt 121 Programme in Ruhe**, darunter Escape from Tarkov, BattlEye, Discord, Steam und den Twitch-Chat. Hakt ein anderes Programm, zeigen die Einstellungen, was blockiert wurde, und geben es mit einem Klick frei.
+- **Lässt 121 Programme in Ruhe**, darunter Escape from Tarkov, BattlEye, Discord, Steam und den Twitch-Chat. Hakt ein anderes Programm, zeigen die Einstellungen, was blockiert wurde, und geben es mit einem Klick frei. Eigene Programme gibst du über ihre `.exe` selbst frei.
 - **Zeigt, was passiert:** Live-Aktivität und die am meisten blockierten Firmen.
 - **Spricht sechs Sprachen:** Deutsch, Englisch, Französisch, Spanisch, Polnisch und Türkisch.
 - **Spart Leistung beim Zocken:** „Weniger Effekte“ schaltet Glas und Animationen ab.

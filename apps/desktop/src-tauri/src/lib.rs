@@ -119,6 +119,8 @@ pub fn run() {
             commands::add_bypass_domain,
             commands::remove_bypass_domain,
             commands::list_bypass_entries,
+            commands::pick_program,
+            commands::set_program_exempt,
             commands::list_app_profiles,
             commands::set_language,
             commands::list_filter_lists,

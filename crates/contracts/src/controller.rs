@@ -36,6 +36,8 @@ pub trait AppController: Send + Sync {
     async fn remove_bypass_domain(&self, domain: &str) -> Result<(), ContractError>;
     fn list_bypass_entries(&self) -> Vec<BypassEntry>;
 
+    /// Gibt ein Programm frei oder nimmt die Freigabe zurück. `program` darf ein ganzer Pfad sein.
+    async fn set_program_exempt(&self, program: &str, exempt: bool) -> Result<(), ContractError>;
     fn list_app_profiles(&self) -> Vec<AppProfile>;
 
     fn list_filter_lists(&self) -> Vec<FilterListEntry>;

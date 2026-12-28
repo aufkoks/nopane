@@ -6,6 +6,7 @@ import { IconArrowRight, IconBan, IconCheck, IconCode, IconPlus, IconTrash, type
 import { desktopApi } from "@/api/client";
 import { cleanDomain, isDomain } from "@/components/format";
 import { useNopane } from "@/components/NopaneProvider";
+import { Programs } from "@/components/Programs";
 import { Card, Empty, More, PageHead, Row, Section } from "@/components/ui";
 import { useI18n } from "@/i18n";
 import type { UserRule, UserRuleKind } from "@/types/contracts";
@@ -152,6 +153,8 @@ export function RulesView() {
         ))}
         {!rules.length && !own.length && <Empty title={t.rules.empty}>{t.rules.emptyHint}</Empty>}
       </Section>
+
+      <Programs />
 
       {learned.length > 0 && (
         <Section title={t.rules.learned} hint={t.rules.learnedHint}>

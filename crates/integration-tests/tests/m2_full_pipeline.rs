@@ -560,6 +560,18 @@ async fn tls_bypass_policy_and_ca_init_status_in_temp_dir() {
     }
     assert!(ctrl.domain_stats("irc.chat.twitch.tv").is_bypassed);
 
+    // Freigegebene Programme werden als Dateiname gespeichert, egal wie sie angegeben sind.
+    ctrl.set_program_exempt(r"C:\Spiele\Mein Spiel\MeinSpiel.EXE", true).await.unwrap();
+    ctrl.set_program_exempt("meinspiel.exe", true).await.unwrap();
+    for invalid in ["", ".exe", r"C:\Spiele\", "liesmich.txt"] {
+        assert!(ctrl.set_program_exempt(invalid, true).await.is_err(), "{invalid}");
+    }
+    let saved = std::fs::read_to_string(data_dir.join("config.json")).unwrap();
+    let saved: AppConfig = serde_json::from_str(&saved).unwrap();
+    assert_eq!(saved.exempt_programs, ["meinspiel.exe"]);
+    ctrl.set_program_exempt("meinspiel.exe", false).await.unwrap();
+    assert!(ctrl.config().exempt_programs.is_empty());
+
     // Die Liste in der App entfernt dagegen genau den gewählten Eintrag.
     ctrl.add_bypass_domain("firma.example").await.unwrap();
     ctrl.add_bypass_domain("www.firma.example").await.unwrap();

@@ -76,6 +76,10 @@ export const desktopApi = {
   addBypassDomain: (domain: string) => call<void>("add_bypass_domain", { domain }),
   removeBypassDomain: (domain: string) => call<void>("remove_bypass_domain", { domain }),
 
+  /** Öffnet die Dateiauswahl von Windows; `null` beim Abbrechen. */
+  pickProgram: () => call<string | null>("pick_program"),
+  setProgramExempt: (program: string, exempt: boolean) =>
+    call<void>("set_program_exempt", { program, exempt }),
   listAppProfiles: () => call<AppProfile[]>("list_app_profiles"),
 
   toggleFilterList: (id: string, enabled: boolean) =>

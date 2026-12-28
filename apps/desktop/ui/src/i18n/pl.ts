@@ -6,7 +6,7 @@ export const pl: Texts = {
     home: "Włącz, wyłącz lub wstrzymaj ochronę",
     activity: "Zobacz wszystkie żądania na żywo",
     lists: "Co jest blokowane",
-    rules: "Zezwalaj na adresy lub je blokuj",
+    rules: "Zezwalaj na adresy i programy lub je blokuj",
     settings: "Język, certyfikat, przeglądarka, pomoc",
   },
   skip: "Przejdź do treści",
@@ -182,6 +182,21 @@ export const pl: Texts = {
     expertHint: "Reguły w formacie Adblock",
     expertLabel: "Reguła filtra w formacie Adblock",
     expertExample: "Na przykład ||reklama.pl^ lub strona.pl##.baner",
+  },
+
+  programs: {
+    title: "Odblokowane programy",
+    hint: "Tutaj Nopane niczego nie blokuje ani nie sprawdza. Znane gry, czaty i programy bankowe są odblokowane od początku.",
+    add: "Odblokuj program",
+    empty: "Nie ma jeszcze żadnych",
+    emptyHint: "Jeśli gra lub program nie działa poprawnie, odblokuj go tutaj.",
+    recent: "Ostatnio w sieci",
+    recentNone: "Otwórz program na chwilę, a pojawi się tutaj. Możesz też samodzielnie wybrać plik.",
+    choose: "Wybierz plik",
+    launcher: "Jeśli gra ma własny launcher, odblokuj oba.",
+    browser: "Przeglądarka: reklamy będą tu widoczne",
+    remove: (p) => `Cofnij odblokowanie ${p}`,
+    removed: (p) => `${p} jest znów filtrowany`,
   },
 
   settings: {

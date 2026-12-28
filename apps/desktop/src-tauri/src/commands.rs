@@ -195,6 +195,31 @@ pub fn list_bypass_entries(state: State<'_, Arc<DesktopState>>) -> Result<Vec<By
     Ok(state.controller.list_bypass_entries())
 }
 
+/// Öffnet die Dateiauswahl. `None`, wenn der Nutzer abbricht.
+#[tauri::command]
+pub async fn pick_program(window: tauri::WebviewWindow) -> Option<String> {
+    let mut dialog = rfd::AsyncFileDialog::new()
+        .set_parent(&window)
+        .add_filter("*.exe", &["exe"]);
+    if let Some(dir) = std::env::var_os("ProgramFiles") {
+        dialog = dialog.set_directory(dir);
+    }
+    dialog.pick_file().await.map(|file| file.file_name())
+}
+
+#[tauri::command]
+pub async fn set_program_exempt(
+    state: State<'_, Arc<DesktopState>>,
+    program: String,
+    exempt: bool,
+) -> Result<(), String> {
+    state
+        .controller
+        .set_program_exempt(&program, exempt)
+        .await
+        .map_err(|e| e.to_string())
+}
+
 #[tauri::command]
 pub fn list_app_profiles(
     state: State<'_, Arc<DesktopState>>,

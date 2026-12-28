@@ -46,3 +46,20 @@
 .expert > :first-child {
   flex: 1 1 320px;
 }
+
+.addProgram {
+  padding: 16px 24px 20px;
+}
+
+.recent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.recent > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
